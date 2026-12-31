@@ -1,10 +1,12 @@
-@font-face { font-family: B612; src: url(fonts/b612-latin-400-normal.woff2) format('woff2'); font-display: swap }
-@font-face { font-family: B612; font-weight: 700; src: url(fonts/b612-latin-700-normal.woff2) format('woff2'); font-display: swap }
-@font-face { font-family: 'B612 Mono'; src: url(fonts/b612-mono-latin-400-normal.woff2) format('woff2'); font-display: swap }
+/* The round brackets of B612 look like square ones, so U+28 and U+29 come from the next font in the list.
+   In code that difference matters even more, and all letters have to be equally wide: there we use what the computer has. */
+@font-face { font-family: B612; src: url(fonts/b612-latin-400-normal.woff2) format('woff2'); font-display: swap; unicode-range: U+0-27, U+2A-FFFF }
+@font-face { font-family: B612; font-weight: 700; src: url(fonts/b612-latin-700-normal.woff2) format('woff2'); font-display: swap; unicode-range: U+0-27, U+2A-FFFF }
 
 /* The colours of an airport X-ray: orange for words, blue for numbers, green for things inside, black for the unknown. */
 :root {
   color-scheme: light dark;
+  --mono: ui-monospace, 'Cascadia Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
   --page: light-dark(#fff, #101518); --ink: light-dark(#14181a, #edf1ee); --soft: light-dark(#4d575b, #a9b4b3); --line: light-dark(#ccd3d1, #38434a);
   --sign: #ffd400; --on-sign: #14181a; --belt: light-dark(#262b2e, #06090a); --on-belt: #f3f5f2; --tray: light-dark(#8b979b, #4b575c);
   --words: light-dark(#f59b35, #d57f17); --number: light-dark(#5aa7e4, #2f7dbd); --inside: light-dark(#63b97a, #3a8c52); --gap: light-dark(#dfe5e3, #2a3338); --unknown: light-dark(#14181a, #f1f4f1); --on-unknown: light-dark(#fff, #14181a); --mark: #ffd400;
@@ -21,7 +23,7 @@ h3 { font-size: 20px }
 p, ul, ol, dl { margin: 0 0 1em }
 p { max-width: 68ch }
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--words) }
-pre, code, .mono { font-family: 'B612 Mono', ui-monospace, Consolas, monospace; font-size: 14px }
+pre, code, .mono { font-family: var(--mono); font-size: 14px }
 code { overflow-wrap: anywhere }
 .small { font-size: 15px; color: var(--soft) }
 .scroll { overflow-x: auto }
@@ -56,7 +58,7 @@ button.text:hover { background: none; color: inherit }
 .drop .scanner { outline: 6px dashed var(--sign); outline-offset: -10px }
 .bag .item { mix-blend-mode: multiply }
 @media (prefers-color-scheme: dark) { .bag .item { mix-blend-mode: screen } }
-.bag text { font-family: 'B612 Mono', monospace; font-size: 15px; fill: var(--ink) }
+.bag text { font-family: var(--mono); font-size: 15px; fill: var(--ink) }
 
 /* The belt with trays */
 .belt { background: var(--belt); color: var(--on-belt); padding: 22px 0 26px }
@@ -140,7 +142,7 @@ i.words { background: var(--words) } i.number { background: var(--number) } i.in
 .outline button { display: block; width: 100%; text-align: left; border: 0; font-weight: 400; min-height: 32px; padding: 4px 6px; overflow-wrap: anywhere }
 .outline summary { cursor: pointer; padding: 7px 6px; font-weight: 700; overflow-wrap: anywhere }
 .outline summary:hover { background: var(--gap) }
-.outline .v { font-weight: 400; font-family: 'B612 Mono', monospace; font-size: 14px }
+.outline .v { font-weight: 400; font-family: var(--mono); font-size: 14px }
 .outline small { display: block; padding: 0 6px 5px 27px; color: var(--soft); font-size: 14px }
 
 /* Pages with words */
@@ -157,12 +159,13 @@ i.words { background: var(--words) } i.number { background: var(--number) } i.in
 .people { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px }
 .workshop { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: 'write task' 'write left'; column-gap: clamp(20px, 3vw, 44px) }
 .write { grid-area: write } .left { grid-area: left }
-#task { grid-area: task; max-height: 560px; overflow: auto; border: 2px solid var(--ink); border-radius: 6px; padding: 4px 18px 10px; margin-bottom: 18px; background: var(--gap) }
+#task { grid-area: task; max-height: 560px; overflow: auto; border: 2px solid var(--ink); border-radius: 6px; padding: 16px 18px 10px; margin-bottom: 18px; background: var(--gap) }
+#task h2 { font-size: 26px }
 #task table { margin-bottom: 1em; background: var(--page) } #task pre { white-space: pre-wrap; overflow-wrap: anywhere } #task li { margin-bottom: .4em } #task .wide { overflow-x: auto }
 .wanted { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px } .wanted a { display: block; border: 2px solid currentColor; border-radius: 18px 4px 4px 18px; padding: 6px 12px 6px 16px; text-decoration: none } .wanted a:hover { background: var(--on-sign); color: var(--sign) }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; margin-bottom: 16px }
 .fields label { display: grid; gap: 4px; font-weight: 700 }
-textarea { font: 14px/1.6 'B612 Mono', ui-monospace, monospace; min-height: 560px; resize: vertical; tab-size: 2; white-space: pre; overflow: auto }
+textarea { font: 14px/1.6 var(--mono); min-height: 560px; resize: vertical; tab-size: 2; white-space: pre; overflow: auto }
 #todo li { margin-bottom: .7em; white-space: pre-wrap; overflow-wrap: anywhere }
 footer { background: var(--belt); color: var(--on-belt) }
 footer .band { display: flex; flex-wrap: wrap; gap: 8px 30px; padding-block: 30px }

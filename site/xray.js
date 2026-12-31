@@ -21,12 +21,20 @@ export function wireXray(root, report, bytes) {
   const size = () => LINES * WIDE
   const pages = () => Math.max(1, Math.ceil(layers[layer].size / size()))
 
+  // A canvas doesn't understand var() or light-dark(), so ask the page what the colours came out as.
+  const colours = () => {
+    const probe = map.parentNode.insertBefore(document.createElement('i'), map)
+    const found = Object.fromEntries(SORTS.map((s) => { probe.className = s; return [s, getComputedStyle(probe).backgroundColor] }))
+    probe.remove()
+    return found
+  }
+
   const drawMap = () => {
     const { paint, size: length } = layers[layer]
     const width = Math.max(200, Math.floor(map.clientWidth || 800)), height = 40
     map.width = width
     const g = map.getContext('2d')
-    const colour = Object.fromEntries(SORTS.map((s) => [s, getComputedStyle(root).getPropertyValue(`--${s}`).trim()]))
+    const colour = colours()
     if (!paint || !length) return
     for (let x = 0; x < width; x++) {
       const from = Math.floor((x / width) * length), to = Math.max(from + 1, Math.floor(((x + 1) / width) * length))
@@ -36,7 +44,6 @@ export function wireXray(root, report, bytes) {
       let y = 0
       sums.forEach((n, sort) => { const h = (n / all) * height; g.fillStyle = colour[SORTS[sort]]; g.fillRect(x, y, 1, h + 1); y += h })
     }
-    g.fillStyle = colour.mark || '#ffd400'
     g.globalAlpha = 0.9
     const at = (page * size()) / length
     g.strokeStyle = getComputedStyle(root).color
@@ -113,5 +120,6 @@ export function wireXray(root, report, bytes) {
   })
   const watch = new ResizeObserver(drawMap)
   watch.observe(map)
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawMap)
   draw()
 }
