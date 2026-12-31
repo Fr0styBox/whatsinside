@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.again.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
@@ -27,6 +27,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # Now and then GitHub doesn't find the upload of a moment ago. A little later it does.
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - id: again
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
       - name: Tell search engines about the pages
         run: node scripts/indexnow.js
