@@ -139,6 +139,7 @@ i.words { background: var(--words) } i.number { background: var(--number) } i.in
 .outline, .outline ul { list-style: none; padding: 0; margin: 0; font-size: 15px }
 .outline ul { padding-left: 18px; border-left: 2px solid var(--line); margin-left: 6px }
 .outline li { padding: 1px 0 }
+.outline + h3 { margin-top: 1.8em }
 .outline button { display: block; width: 100%; text-align: left; border: 0; font-weight: 400; min-height: 32px; padding: 4px 6px; overflow-wrap: anywhere }
 .outline summary { cursor: pointer; padding: 7px 6px; font-weight: 700; overflow-wrap: anywhere }
 .outline summary:hover { background: var(--gap) }
