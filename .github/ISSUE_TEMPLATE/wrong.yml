@@ -1,0 +1,15 @@
+name: Something is wrong
+description: A file is read wrongly, or something doesn’t work.
+labels: [bug]
+body:
+  - type: input
+    id: kind
+    attributes: { label: 'Which kind of file?', placeholder: '.lnk' }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: 'What did you see, and what should be there?', description: 'Please don’t attach the file if there is anything private in it. The yellow or red line on the page and the program that made the file are often enough.' }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: 'Where?', placeholder: 'Website in Firefox, or the command line on Windows' }

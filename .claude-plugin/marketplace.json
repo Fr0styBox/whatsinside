@@ -1,0 +1,6 @@
+{
+  "name": "whatsinside",
+  "owner": { "name": "matrixlolz", "url": "https://github.com/matrixlolz" },
+  "metadata": { "description": "Open the files nothing else will" },
+  "plugins": [{ "name": "whatsinside", "source": "./", "description": "Lets Claude open files it can't read as text, and explain every byte." }]
+}

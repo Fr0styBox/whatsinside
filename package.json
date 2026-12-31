@@ -1,0 +1,54 @@
+{
+  "name": "whatsinside",
+  "version": "0.1.0",
+  "description": "Open the files nothing else will, and see what every byte is for. On the web, on the command line and for AI agents.",
+  "type": "module",
+  "license": "MIT",
+  "author": "matrixlolz",
+  "homepage": "https://matrixlolz.github.io/whatsinside/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matrixlolz/whatsinside.git"
+  },
+  "bugs": "https://github.com/matrixlolz/whatsinside/issues",
+  "bin": {
+    "whatsinside": "whatsinside.js"
+  },
+  "exports": {
+    ".": "./engine/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "whatsinside.js",
+    "engine",
+    "helpers",
+    "kinds",
+    "lib"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test",
+    "check": "node whatsinside.js check",
+    "site": "node scripts/build-site.js",
+    "readme": "node scripts/readme.js"
+  },
+  "keywords": [
+    "file-viewer",
+    "file-format",
+    "binary",
+    "hex",
+    "parser",
+    "reverse-engineering",
+    "winmail.dat",
+    "ds-store",
+    "lnk",
+    "msg",
+    "save-file",
+    "forensics",
+    "mcp",
+    "cli"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "whatsinside",
+  "version": "0.1.0",
+  "description": "Lets Claude open files it can't read as text: winmail.dat, .lnk, .msg, .DS_Store, databases, save games and more.",
+  "author": { "name": "matrixlolz", "url": "https://github.com/matrixlolz" },
+  "homepage": "https://matrixlolz.github.io/whatsinside/",
+  "repository": "https://github.com/matrixlolz/whatsinside",
+  "license": "MIT",
+  "keywords": ["files", "binary", "winmail.dat", "forensics", "mcp"],
+  "mcpServers": { "whatsinside": { "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/whatsinside.js", "mcp"] } }
+}

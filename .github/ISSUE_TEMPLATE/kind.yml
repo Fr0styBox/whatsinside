@@ -1,0 +1,20 @@
+name: A kind of file that should be here
+description: You have a file that nothing explains, or you know a format that is missing.
+labels: [new kind]
+body:
+  - type: input
+    id: kind
+    attributes: { label: 'What is it called?', placeholder: '.potato, high scores of the game Space Potato' }
+    validations: { required: true }
+  - type: textarea
+    id: about
+    attributes: { label: 'Which program makes it, and what would you like to see in it?' }
+  - type: textarea
+    id: where
+    attributes: { label: 'Is the format described somewhere?', description: 'A link helps a lot.' }
+  - type: textarea
+    id: bytes
+    attributes: { label: 'The start of such a file', description: 'If you like: the first lines from “Every byte” on the website. Please don’t post private things or whole files.' }
+  - type: checkboxes
+    id: self
+    attributes: { label: 'Would you like to write the reader?', options: [{ label: 'Yes, or at least try' }] }
